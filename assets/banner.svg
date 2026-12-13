@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" role="img" aria-label="Azure Python Utility Service">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".35">
+      <stop stop-color="#0b1738"/><stop offset=".65" stop-color="#253fa2"/><stop offset="1" stop-color="#008ca8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="210" rx="20" fill="url(#sky)"/>
+  <g fill="none" stroke="#78efff" opacity=".35">
+    <circle cx="858" cy="105" r="98"/><circle cx="858" cy="105" r="126"/><circle cx="858" cy="105" r="154"/>
+  </g>
+  <g font-family="Verdana, sans-serif">
+    <text x="48" y="58" fill="#84fff1" font-size="16" letter-spacing="4">AZURE FUNCTIONS / PYTHON</text>
+    <text x="45" y="121" fill="white" font-weight="bold" font-size="46">Azure Python Utility Service</text>
+    <text x="48" y="165" fill="#d8edff" font-size="21">Personal greetings, saved profiles and service health</text>
+  </g>
+  <rect x="802" y="49" width="112" height="112" rx="26" fill="#0f172a"/>
+  <circle cx="858" cy="105" r="36" fill="#098de0"/>
+  <path d="M839 105h38m-19-19v38" stroke="white" stroke-width="8" stroke-linecap="round"/>
+</svg>

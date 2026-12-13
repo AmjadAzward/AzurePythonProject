@@ -1,133 +1,54 @@
 <div align="center">
-  <h1 style="color:#4f46e5; font-size: 2.6rem; margin-bottom: 0.2rem;">Azure Python Utility Service</h1>
-  <p style="color:#475569; font-size: 1.05rem;">A local-first Azure Functions project for profile management, greeting utilities, and lightweight service monitoring without needing a cloud subscription.</p>
+
+![Azure Python Utility Service](assets/banner.svg)
+
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-101827?style=for-the-badge&logo=vercel)](https://azure-python-utility.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Azure Functions](https://img.shields.io/badge/Azure_Functions-0078D4?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
+
+[Open the dashboard](https://azure-python-utility.vercel.app/) · [Check service health](https://azure-python-utility.vercel.app/api/health) · [Run locally](#run-locally)
+
 </div>
 
-<div style="background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%); border-left: 6px solid #4f46e5; padding: 1rem 1.25rem; border-radius: 12px;">
-  <strong>Overview</strong><br>
-  This project evolved from a simple demo into a practical utility service for local development. It exposes a small REST-style API with a greeting endpoint, health checks, profile CRUD operations, and a simple browser dashboard for testing the backend without requiring Azure Storage or a paid subscription.
-</div>
+## Dashboard
 
-## Features
+Enter a name to generate a time-based greeting. Add a city, language and interests to personalize the profile summary. Use **Save profile** to keep an entry, then review or delete it in **Profiles**.
 
-- Azure Functions HTTP endpoints for local API testing
-- Personalized greeting endpoint with optional city, language, and interests
-- Local profile CRUD operations stored in a JSON file
-- Health and service metadata endpoints
-- Browser-based frontend dashboard for creating, viewing, and deleting profiles
-- Validation and structured JSON responses
-- No Azure subscription required for local usage
+![Dashboard showing a personalized greeting for Ava Silva in Colombo and her saved profile](assets/dashboard.png)
 
-## Project Structure
+## Where profiles are saved
 
-- <code>function_app.py</code> - API endpoints and local storage logic
-- <code>data/profiles.json</code> - local profile persistence file
-- <code>frontend/index.html</code> - lightweight dashboard UI
-- <code>frontend/styles.css</code> - dashboard styling
-- <code>frontend/app.js</code> - frontend API integration
-- <code>host.json</code> - Azure Functions runtime configuration
-- <code>local.settings.json</code> - local environment variables
-- <code>requirements.txt</code> - Python dependencies
-- <code>README.md</code> - project documentation
+| Environment | Greetings and health | Profile storage |
+| --- | --- | --- |
+| [Live demo](https://azure-python-utility.vercel.app/) | Python functions on Vercel | This browser's local storage. Clearing site data removes saved profiles. |
+| Local development | Azure Functions Core Tools | The local API reads and writes `data/profiles.json`. |
 
-## Local Setup
+## Run locally
 
-1. Open a terminal in the project root.
-2. Create and activate a virtual environment if needed.
-3. Install dependencies:
+Install Python 3.11 or later and Azure Functions Core Tools v4. From the repository root on macOS or Linux, start the API.
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
+FUNCTIONS_WORKER_RUNTIME=python func start --port 7072
 ```
 
-4. Start the Azure Functions host locally:
+In a second terminal, start the dashboard and open [localhost:8000](http://localhost:8000).
 
 ```bash
-func start
+python3 -m http.server 8000 --directory frontend
 ```
 
-## Endpoints
+## Local API
 
-### GET /api/health
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Check service status and UTC time |
+| GET | `/api/info` | Read service metadata |
+| GET, POST | `/api/http_trigger` | Generate a greeting and profile summary |
+| GET, POST | `/api/profiles` | List profiles or create one |
+| GET, PUT, DELETE | `/api/profile/{id}` | Read, update or delete a profile |
 
-Returns app health and a timestamp.
-
-```json
-{
-  "status": "healthy",
-  "service": "azure-python-project",
-  "message": "The function app is running correctly.",
-  "timestamp": "2026-11-01T00:00:00Z"
-}
-```
-
-### GET /api/info
-
-Returns basic service metadata.
-
-### POST /api/http_trigger
-
-Creates a personalized greeting response.
-
-Example:
-
-```bash
-curl -X POST "http://localhost:7071/api/http_trigger" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"David","city":"Manchester","language":"en","interests":"Python,Learning,Travel"}'
-```
-
-### GET /api/profiles
-
-Returns all stored profile records.
-
-### POST /api/profiles
-
-Creates a profile in the local JSON database.
-
-Example:
-
-```bash
-curl -X POST "http://localhost:7071/api/profiles" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Ava","city":"Berlin","language":"de","interests":"AI,Books"}'
-```
-
-### GET /api/profile/{profile_id}
-
-Fetches a single profile by its numeric ID.
-
-### Validation behavior
-
-If a required name is missing, the API returns 400 with a JSON error message.
-
-```json
-{
-  "status": "error",
-  "message": "name is required. Pass a name in the query string or in the request body."
-}
-```
-
-## Local Storage
-
-Profiles are stored in a local JSON file under the project data folder. This keeps the project useful for local development without requiring Azure Storage or a subscription.
-
-## Current Scope
-
-- Local-first Azure Functions API
-- JSON-backed profile management
-- Greeting utility with language and interest contextualization
-- Browser dashboard for quick manual testing
-- Automated Python regression tests
-
-## Recommended Next Enhancements
-
-- Add a real database backend for production use
-- Add authentication and authorization layer
-- Add pagination to profile listing
-- Add richer profile editing forms
-- Add deployment automation for Azure-hosted versions
-
-## License
-
-This project is intended for demonstration and learning purposes.
+The live demo exposes only `GET /api/health` and `POST /api/http_trigger`. Both use the same Python handlers as the local app.

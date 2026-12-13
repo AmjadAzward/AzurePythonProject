@@ -1,0 +1,6 @@
+.venv
+data
+assets
+.vscode
+.env*
+test_function_app.py
